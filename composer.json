@@ -1,0 +1,23 @@
+{
+    "name": "app/viablecounter",
+    "description": "The application handles the calculations of the colony counts obtained from the labratory. The calculations are passed into the system and by the press of the calculate button it handles the calculations in one go.",
+    "type": "project",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "Bgs\\Vcc\\": "src/"
+        },
+        "classmap":
+        [
+            "src/classes/connection.php"
+        ]
+    },
+    "authors": [
+        {
+            "name": "BGS",
+            "email": "sitholeblessinggodfrey@gmail.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {}
+}

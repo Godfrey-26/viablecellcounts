@@ -1,0 +1,276 @@
+
+	.display{
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		border: 1px solid whitesmoke;
+	}
+	ul{
+		list-style: none;
+       border-top: 1px solid whitesmoke;
+       border-bottom: 1px solid whitesmoke;
+		
+		width:-webkit-fill-available;
+		
+	}
+   li{
+	   
+	   width:-webkit-fill-available;
+	   text-align:-webkit-center;
+	   margin-right: 44px;
+   }
+
+
+
+
+.calc 
+{
+	margin-top: 10px;
+	margin-bottom: 10px;
+	width:-webkit-fill-available;
+	padding: 0.25rem;
+}
+.calc button{
+	outline:none;
+}
+.subs{
+	border-bottom: 1px solid whitesmoke;
+	width: -webkit-fill-available;
+	text-align:-webkit-center;
+	font-weight: 900;
+}
+.answer
+{
+	padding: 0.25rem;
+}
+.answer .name{
+	font-weight: 500;
+}
+.software{
+	padding: .25rem;
+}
+.software h1{
+	font-weight: 400;
+	font-size: 1.5rem;
+	color: green;
+}
+.software h2{
+	font-weight: 100;
+	font-size: 1rem;
+	color: silver;
+}
+.bottomPanel{
+	border: 1px solid whitesmoke;
+	
+	width:-webkit-fill-available;
+	line-height: 2;
+    display: flex;
+	justify-content: flex-end
+}
+.bottomPanel a{
+	background: silver;
+	padding: 0.35rem;
+	color: white;
+	font-weight: 800;
+}
+.developer_log{
+	background: black;
+	color: silver;
+	display: flex;
+	align-items: center;
+	justify-content: space-around;
+}
+.contact{
+	display: flex;
+	flex-direction: column;
+	
+}
+
+/*table*/
+table{
+	border:  1px solid whitesmoke;
+		width:-webkit-fill-available;
+}
+tr td{
+	text-align: center;
+	border:  1px solid whitesmoke;
+height: 50px;
+padding: 0.5rem 0.75rem;
+font-size: 20px;
+}
+.btnContainer{
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+}
+td button{
+  border-radius: 10px;
+}
+.delete{
+	margin-left:  20px;
+}
+.update{
+ background: dodgerblue;
+}
+.next{
+	border-top:  1px solid whitesmoke;
+	padding: 0.5rem 0.75rem;
+}
+.next a{
+ padding: 0.5rem 0.75rem;
+ padding-left: 50px;
+ margin-left: 50px;	
+ text-decoration: none;
+ cursor:  pointer;
+ color:  dodgerblue;
+}
+.next a:hover{
+	 text-decoration: none;
+	 color:  silver;
+}
+#print_title
+{
+	display: none;
+}
+@media print{
+	 .empty, #btns, #checks, #page_bottom, #pageheading, #toppanel, #sidepanel {
+     display: none !important; 
+		}
+		#print_title{
+			display: block;
+			margin-top: 50px
+		}
+		#table_display{
+			padding: 0;
+			margin-left:-24.5%;
+		}
+		#table_display table{
+			margin-top: 50px;
+			width: 800px;
+			border: 0;
+		}
+		#table_display table tr td
+		{
+			border: 0;
+		}
+		#table_display table tbody tr:nth-child(odd)
+		{
+			background: silver;
+		}
+
+}
+
+/*main output display*/
+body .output
+{
+	height: 75vh;
+}
+/*side br*/
+body .side-bar
+{
+	position: fixed;
+	left:0;
+	height: 100%;
+    
+	background: whitesmoke;
+	width: 50px;
+}
+/*ico-group*/
+ body .itm 
+ {
+	cursor: pointer;
+	color: rgba(65, 65, 67, 0.773)
+ }
+
+ /*enter*/
+  body .btnContainer
+ {
+	position: relative;
+	height: fit-content;
+    width: 88.9%;
+	left:50px;
+
+ }
+ /*active navigation side-bar*/
+ #navigate{
+	display:flex;
+	justify-content: center;
+    align-items: center;
+	flex-direction: column;
+}
+#navigate a{
+	text-align: center;
+	padding: 1rem;
+	width: 100%;
+	color: gray;
+}
+ #navigate .active
+ {
+	background: white;
+	color: gray;
+ }
+ /*navigate side-bar hover*/
+ #navigate a:hover
+ {
+	background: gray;
+	color: white;
+	transition: 0.8s ease-in-out;
+	transition-property: background;
+ }
+ #viewpanel, #confirmpanel, #savepanel{
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	z-index: 100;
+	transform:translate(-50%,-50%);
+ }
+ #cover{
+	position:fixed;
+	height: 100%;
+	width: 100%;
+	top:0%;
+	left: 0%;
+
+ }
+
+ .close
+ {
+  width: 50px;
+  opacity: 80%;
+
+ }
+ .close:hover
+ {
+    opacity: 90%;
+
+ }
+ /*
+ *Table sizing
+ *
+ */
+ #table_display
+ {
+	height: 700px;
+ }
+
+ /*
+ *center panel preview
+ **/
+body .center-panel
+{
+	position: relative;
+	left: 3%;
+	top: 10%;
+	width: 90%;
+	min-width: 960px;
+	height: 92vh;
+	
+}
+
+/*view calculations css
+*/
+
+#view {
+	height: 650px;
+	overflow: hidden;
+	overflow-y: auto;
+}

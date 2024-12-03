@@ -10,6 +10,10 @@ else
 {
    $page_num = 1;
 }
+
+$serverUri = explode('/', $_SERVER['REQUEST_URI']);
+
+
 ?>
 <script type="module" src="handlers/events/search.js"></script>
 <script src="handlers/events/openView.js"></script>
@@ -36,10 +40,12 @@ else
                 
                 $search->setSearchStr($_GET['search']);
                 $search->setPage_Num($page_num);
+                
                 if(isset($_SESSION['id']))
                 {
                   $search->setUser($_SESSION['id']);
                   
+               
                 
                 if($search->getResult() != false)
                 {
@@ -85,7 +91,7 @@ else
                   </div>';
                 }
                 }else{
-              
+                     
                   if($search->open_search() != false)
                   {
                     
@@ -168,6 +174,7 @@ else
 
             <div id="paging">
                <?php 
+               
                if(isset($_SESSION['id'])){
                                if($page_num > 1){
                ?>
@@ -177,10 +184,10 @@ else
                  else
                 {
                   $no = $page_num + 1;
-                     	if($page_num != $search->open_count())
+                     	if((int) $page_num != (int) $search->open_count())
                       {  
                  
-                 echo  '<a href="index.php?route=data&page_num='.$no.'">Next</a>';
+                 echo  '<a href="'.$serverUri[1].'&page_num='.$no.'">Next</a>';
                 
                       }
                  }
@@ -190,28 +197,29 @@ else
                 <?php
                    }else{
                     $no = $page_num + 1;
-                     if($page_num > 1 && (int)$page_num < (int)$search->open_count()){
+                     if((int) $page_num > 1 && (int)$page_num < (int)$search->open_count()){
                  ?>
                     
                
                 <a class="btn btn-outline-secondary" onclick="window.history.back()">Prev</a>
                 <?php 
-                   echo '<a href="index.php?route=data&page_num='.$no.'" class="btn btn-outline-secondary">Next</a>';
+                   echo '<a href="'.$serverUri[1].'&page_num='.$no.'" class="btn btn-outline-secondary">Next</a>';
                 }
-                else if((int)$page_num < (int)$search->open_count()){
-                  echo '<a href="index.php?route=data&page_num='.$no.'" class="btn btn-outline-secondary">Next</a>';
+                else if((int)$page_num === (int)$search->open_count()){
+                  echo '<a class="btn btn-outline-secondary" onclick="window.history.back()">Prev</a>';
                 }
                  else
                 {
                   $no = $page_num + 1;
-                     	if($page_num < $search->open_count())
+                     	if((int) $page_num < (int) $search->open_count())
                       {  
-                 echo  '<a href="index.php?route=data&page_num='.$no.'">Next</a>';
+                 echo  '<a class="btn btn-outline-secondary" href="'.$serverUri[1].'&page_num='.$no.'">Next</a>';
                       }
                  }
                 
                 ?>
-                Page <span class="px-1" id="page"><?php echo $page_num; ?></span> of <span class="px-1" id="total"><?php echo $search->open_count();?></span></div>
+                Page <span class="px-1" id="page"><?php echo $page_num; ?></span> of <span class="px-1" id="total"><?php echo $search->open_count();?></span>
+              </div>
                  <?php
                    }
                  ?>

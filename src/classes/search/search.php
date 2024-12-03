@@ -2,7 +2,9 @@
 
 namespace Bgs\Vcc\classes\search;
 
+use Bgs\Vcc\classes\loaddata\LoadByDate; 
 use Connection;
+use DateTime;
 
 class Search extends Connection
 {
@@ -11,6 +13,8 @@ class Search extends Connection
     private $str;
     private $user;
     
+    use LoadByDate;
+
     public function setPage_Num($page_num)
     {
         $this->page_num = $page_num;
@@ -23,11 +27,22 @@ class Search extends Connection
 
     public function setSearchStr($str)
     {
-        $this->str = $str;
+        $this->str = rawurldecode($str);
     }
 
     public function getResult()
     {
+        switch (count($this->getDate_from_string($this->str))) {
+            case 0:
+                # code...
+                return $this->search_results();
+                break;
+            
+            default:
+                # code...
+                return $this->resultsBy();
+                break;
+        }
         return $this->search_results();
     }
     
@@ -98,11 +113,56 @@ class Search extends Connection
     */
     public function open_count()
     {
-       return $this->search_total_count();
+        
+        switch (count($this->getDate_from_string($this->str))) {
+            case 0:
+                # code...
+                return $this->search_total_count();
+                break;
+            
+            default:
+                # code...
+                return $this->open_count_for_dates();
+                break;
+        }
+       
+    }
+    /**
+     * open count data
+     */
+    protected function open_count_for_dates()
+    {
+        $connect = $this->connect();
+        $dateArray = $this->getDate_from_string($this->str);
+
+     $select =  "SELECT * FROM batch_data WHERE DATE_FORMAT(insert_date, '%Y-%m-%d') BETWEEN ? AND ? ORDER BY insert_date DESC ";
+
+     if($stmt = $connect->prepare($select))
+     {
+      $stmt->bind_param('ss', $dateArray[0], $dateArray[1]);
+       $stmt->execute();
+         $result = $stmt->get_result();
+         
+         return self::calculate_total_pages($result->num_rows, $this->limit);
+         $stmt->close();
+        
+     }
     }
     public function open_search()
     {
-        return $this->open_search_results();
+       
+        switch (count($this->getDate_from_string($this->str))) {
+            case 0:
+                # code...
+                return $this->open_search_results();;
+                break;
+            
+            default:
+                # code...
+                return $this->resultsBy();
+                break;
+        }
+      
     }
     private function search_total_count()
     {
@@ -118,16 +178,21 @@ class Search extends Connection
             $stmt->bind_param('ss', $str, $str);
             $stmt->execute();
             $result = $stmt->get_result();
-    
-            if($result->num_rows > 0)
-            {
-               return ceil($result->num_rows/$this->limit); 
-            }else{
-                return false;
-            }
+            $numRows = $result->num_rows;
+
+            return intval(self::calculate_total_pages($numRows, $this->limit));
     
             $stmt->close();
         }
+    }
+    public static function calculate_total_pages(int $rowsCount, int $limit)
+    {
+        if($rowsCount > 0)
+            {
+               return ceil((int)$rowsCount/(int)$limit); 
+            }else{
+                return false;
+            }
     }
     private function open_search_results()
     {
@@ -159,5 +224,11 @@ class Search extends Connection
            }
            $stmt->close();
        }
+    }
+
+    private function resultsBy()
+    {
+       
+        return $this->stringSearchResult($this->str);
     }
 }

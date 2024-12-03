@@ -215,7 +215,7 @@ else
                 <a class="btn btn-outline-secondary" onclick="window.history.back()">Prev</a>
                 
                 <?php 
-                  echo '<a href="index.php?route=data&page_num='.$no.'" class="btn btn-outline-secondary">Next</a>';
+                  echo '<a href="index.php?route=dsrc/classes/search/search.phpata&page_num='.$no.'" class="btn btn-outline-secondary">Next</a>';
                 }
                 else if((int)$page_num === (int)$data->getCount())
                 {

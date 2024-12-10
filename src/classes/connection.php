@@ -19,6 +19,9 @@
       return $conn;
   }
 
-
+  public function connector()
+  {
+    return $this->connect();
+  }
 
 }

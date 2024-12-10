@@ -2,24 +2,33 @@
 
 $showtable ='';
 $page_num = ''; 
-if(isset($_GET['page_num']))
-{
-   $page_num = $_GET['page_num'];
-}
-else
-{
-   $page_num = 1;
-}
-
 $serverUri = explode('/', $_SERVER['REQUEST_URI']);
 
+$reencode = explode('&', $serverUri[1]);
+
+if(isset($reencode[2]))
+{
+ 
+   $page_num = (int) $_GET['page_num'] + 1;
+
+}else{
+  if(isset($_GET['page_num']))
+  {
+     $page_num = $_GET['page_num'];
+  }
+  else
+  {
+     $page_num = 1;
+  }
+}
 
 ?>
 <script type="module" src="handlers/events/search.js"></script>
 <script src="handlers/events/openView.js"></script>
 <script src="handlers/events/diags.js"></script>
 <script src="handlers/control-mod/diagControl.js"></script>
-<script src="handlers/events/printing.js"></script>
+<script src="handlers/events/createpdf.js"></script>
+<script src="handlers/events/listingpdf.js"></script>
 <div class="container">
    <div class="ps-1 py-1 row" id = "pageheading">
             <!-- <span class="col-12"><a href="index.php?route=data" class="fs-5 fw-lighter text-secondary"><i class="fa fa-arrow-left px-3"></i> Back</a></span>  -->
@@ -136,10 +145,7 @@ $serverUri = explode('/', $_SERVER['REQUEST_URI']);
                   }
                }
               
-               
-              
-                
-                
+                           
 
                
                       
@@ -169,7 +175,7 @@ $serverUri = explode('/', $_SERVER['REQUEST_URI']);
         <?php
            }
         ?>
-        <button class="btn btn-outline-secondary col-2 mx-2" id="print">Print</button>
+        <button class="btn btn-outline-secondary col-2 mx-2" id="topdf">Export to PDF</button>
         <div class="ps-5 row col-4">
 
             <div id="paging">
@@ -271,7 +277,9 @@ $serverUri = explode('/', $_SERVER['REQUEST_URI']);
        </div> 
 
 </div>
-<div class="bg-dark opacity-50 d-none" id="cover"></div>
+
+
+<div class="bg-dark opacity-75 d-none" id="cover"></div>
 
   
 

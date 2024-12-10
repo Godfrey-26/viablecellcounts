@@ -4,6 +4,7 @@
         width: 80px;
     }
 </style>
+<script src="handlers/events/listingpdfs.js"></script>
 <div class="container">
 
     <div class="row">

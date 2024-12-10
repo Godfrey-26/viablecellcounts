@@ -130,23 +130,34 @@ class Search extends Connection
     /**
      * open count data
      */
-    protected function open_count_for_dates()
+    public function open_count_for_dates()
+    {
+        $result = $this->runCheck();
+        return self::calculate_total_pages($result->num_rows, $this->limit);
+     
+    }
+    protected function runCheck()
     {
         $connect = $this->connect();
         $dateArray = $this->getDate_from_string($this->str);
 
-     $select =  "SELECT * FROM batch_data WHERE DATE_FORMAT(insert_date, '%Y-%m-%d') BETWEEN ? AND ? ORDER BY insert_date DESC ";
+        $select =  "SELECT * FROM batch_data WHERE DATE_FORMAT(insert_date, '%Y-%m-%d') BETWEEN ? AND ? ORDER BY insert_date DESC ";
 
      if($stmt = $connect->prepare($select))
      {
       $stmt->bind_param('ss', $dateArray[0], $dateArray[1]);
        $stmt->execute();
          $result = $stmt->get_result();
+         return $result;
          
-         return self::calculate_total_pages($result->num_rows, $this->limit);
          $stmt->close();
         
      }
+    }
+    public function totalRecordCount()
+    {
+       $result = $this->runCheck();
+       return $result->num_rows;
     }
     public function open_search()
     {
@@ -191,7 +202,7 @@ class Search extends Connection
             {
                return ceil((int)$rowsCount/(int)$limit); 
             }else{
-                return false;
+                return 0;
             }
     }
     private function open_search_results()

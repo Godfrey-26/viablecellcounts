@@ -46,6 +46,7 @@ $top = '<div class="top-panel row p-0 bg-white" id="toppanel">
                }
               ?>
               <a href="index.php?route=data" class="side-nav <?php echo $_GET['route'] === 'data'? 'active':'';?>"><i class="fa fa-database"></i></a>
+              <a href="index.php?route=pdffiles" class="side-nav <?php echo $_GET['route'] === 'pdffiles'? 'active':'';?>"><i class="fa fa-file"></i></a>
               <?php
                 if(isset($_SESSION['id']))
                 {

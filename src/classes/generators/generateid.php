@@ -8,4 +8,9 @@ class GenerateId
     {
         return rand(1000,9000);
     }
+
+    public static function binString(string $prefix, int $length)
+    {
+        return $prefix.'-'.bin2hex(random_bytes((int) $length));
+    }
 }

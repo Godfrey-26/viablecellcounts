@@ -103,7 +103,7 @@ private function stringSearchResult()
        
 }
 
-private static function testDate($dateStr)
+public static function testDate($dateStr)
 {
   return DateTime::createFromFormat('Y-m-d', $dateStr);
 }

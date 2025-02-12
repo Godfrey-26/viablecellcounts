@@ -41,7 +41,7 @@ $top = '<div class="top-panel row p-0 bg-white" id="toppanel">
               <?php
               if(!isset($_SESSION['admin_id'])){
               ?>
-              <a href="index.php?route=calculations" class="side-nav <?php echo $_GET['route'] === 'calculations'? 'active':'';?> "><i class="fa fa-calculator"></i></a>
+              <a href="index.php?route=calculations" class="side-nav <?php echo $_GET['route'] === 'calculations'? 'active':'';?> "><i class="fa fa-calculator"></i></a> 
               <?php
                }
               ?>
@@ -89,6 +89,7 @@ $top = '<div class="top-panel row p-0 bg-white" id="toppanel">
               echo '</div>';
        echo '</div>';
  echo '</div>';
+ 
  if(isset($_GET['route'])){
  require 'route/'.$_GET['route'].'.php';
  }

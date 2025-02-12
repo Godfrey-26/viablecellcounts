@@ -1,4 +1,4 @@
-<script type="module" src="handlers/events/capture.js"></script>
+<script type="module" src="handlers/events/capture.js"></script> 
 <script type="module" src="handlers/events/calculations.js"></script>
 <script src="handlers/events/diags.js"></script>
 <script src="handlers/control-mod/diagControl.js"></script>

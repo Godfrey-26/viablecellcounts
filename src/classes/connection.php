@@ -7,7 +7,7 @@
  class Connection {
     private $dbname = "sprl";
     private $root = "root";
-    private $password = "Bgs@2023";
+    private $password = "DevMaid@2024";
     private $host = "localhost";
 
   protected function connect(){

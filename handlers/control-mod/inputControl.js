@@ -19,9 +19,15 @@ function password_length(password)
         return false;
     }
 }
+function isValid_Digit_Type(digit)
+{
+    var regex = /^\d+$/;
 
+    return regex.test(digit);
+}
 export 
 {
     inputValue, 
-    password_length
+    password_length, 
+    isValid_Digit_Type
 }

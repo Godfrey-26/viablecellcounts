@@ -6,10 +6,14 @@ $serverUri = explode('/', $_SERVER['REQUEST_URI']);
 
 $reencode = explode('&', $serverUri[1]);
 
+// var_dump($reencode);
+// print_r(!isset($_GET['page_name']));
+
+
 if(isset($reencode[2]))
 {
  
-   $page_num = (int) $_GET['page_num'] + 1;
+   $page_num = (int) $_GET['page_num'];
 
 }else{
   if(isset($_GET['page_num']))

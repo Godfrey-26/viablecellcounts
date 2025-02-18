@@ -6,10 +6,12 @@ use Bgs\Vcc\classes\generators\GenerateId;
 
 class SaveFileInfo extends \Connection {
 
-    public function __construct(private string $fileName, private string $typeMime)
+    public static $ext = '.pdf';
+    public function __construct(private $fileName, private $filePath, private $fileStringID)
     {
         $this->fileName = $fileName;
-        $this->typeMime = $typeMime;
+        $this->filePath = $filePath;
+        $this->fileStringID = $fileStringID;
     }
 
     public function save()
@@ -20,12 +22,12 @@ class SaveFileInfo extends \Connection {
     private function recordDataInfo() : bool
     {
          $ch = $this->connect();
-         $id = GenerateId::binString('file', 6);
-         $insert = 'INSERT INTO file_info(id, file_name, mime_type) VALUE(?,?,?)';
+         
+         $insert = 'INSERT INTO file_info(id, name, filename) VALUE(?,?,?)';
 
          if($stmt = $ch->prepare($insert))
          {
-            $stmt->bind_param('sss', $id, $this->fileName, $this->typeMime);
+            $stmt->bind_param('sss', $this->fileStringID, $this->filePath, $this->fileName);
             $stmt->execute();
             $affected = $stmt->affected_rows;
             $stmt->close();

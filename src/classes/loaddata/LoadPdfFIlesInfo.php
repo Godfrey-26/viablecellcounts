@@ -14,7 +14,7 @@ trait loadPdfFilesInfo {
        
        $ch = $this->connect();
 
-       $select = 'SELECT * FROM file_info ORDER BY create_on DESC';
+       $select = 'SELECT * FROM file_info ORDER BY created_on DESC';
 
        if($stmt = $ch->prepare($select))
        {

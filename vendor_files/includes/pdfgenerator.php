@@ -57,8 +57,8 @@ for($i = 0; $i  < $resultCount; $i++)
   }
 }
 $fileName = $searchString;
-
-$filePath = strtr($fileName, array(" "=>"")).'.pdf';
+$fileStringID = 'file'.bin2hex(random_bytes(6));
+$filePath = $fileStringID.'.pdf';
 $html = '
         <div style="margin:auto; width: 90%; ">
         <h1 style="color: green;">Viable cell counts calculations</h1>
@@ -121,7 +121,7 @@ if(!file_exists($currentPath))
 }else{
   $typeMime = mime_content_type($currentPath);
   //save data information
-  $saveFileInfo = new \Bgs\Vcc\classes\savedata\SaveFileInfo((string) $fileName,(string) $typeMime);
+  $saveFileInfo = new \Bgs\Vcc\classes\savedata\SaveFileInfo((string) $fileName,(string) $filePath, (string) $fileStringID);
   //invoke save file 
   $result = $saveFileInfo->save();
 }

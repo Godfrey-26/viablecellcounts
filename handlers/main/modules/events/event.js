@@ -161,14 +161,19 @@ async function getCalculations(colonies)
 
     let resp = await fetchData.json();
 
-    
-    
     const {EndPoint} = await import("../../helpers/endpoint/EndPoint.js");
 
     const apiEndpoint = new EndPoint('https://api.sprl.local/factoryapi/'); 
  
-    apiEndpoint.post('endpoint/assurance/calls/',resp)
+    apiEndpoint.post('packs/production/assurance/calls/',resp)
     .then((res)=>{
-        console.log(res);
+       document.querySelector('.current #feedback').innerHTML = `<div class="alert alert-${res.response === 1? 'success':'danger'}">${res.message}</div>`;
+
+       if(res.response !== 0) setTimeout(()=>{window.location = 'index.php?route=productioncalculations'},2000);
+
+       document.querySelector('.current #feedback').innerHTML ="";
+
+       
+
     });
 }

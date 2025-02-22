@@ -274,3 +274,7 @@ body .center-panel
 	overflow: hidden;
 	overflow-y: auto;
 }
+/*notification list*/
+.notification-listing-thumbs li{
+	text-align: left;
+}

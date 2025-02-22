@@ -141,7 +141,7 @@ function extract(values)
 
 function getCounts(counts)
 {
-    console.log(counts);
+   
     let rows = '';
     counts.forEach((count, i)=>{
 
@@ -153,6 +153,7 @@ function getCounts(counts)
 
 async function getCalculations(colonies)
 {
+
     let formdata = new FormData();
     formdata.append('colonies', JSON.stringify(colonies));
     formdata.append('ref', document.getElementById('reference').value);
@@ -167,13 +168,12 @@ async function getCalculations(colonies)
  
     apiEndpoint.post('packs/production/assurance/calls/',resp)
     .then((res)=>{
+    
        document.querySelector('.current #feedback').innerHTML = `<div class="alert alert-${res.response === 1? 'success':'danger'}">${res.message}</div>`;
 
        if(res.response !== 0) setTimeout(()=>{window.location = 'index.php?route=productioncalculations'},2000);
 
        document.querySelector('.current #feedback').innerHTML ="";
-
-       
 
     });
 }

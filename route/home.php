@@ -98,10 +98,10 @@
                        }
                         else
                         {
-                          echo ' <h1 class="fs-4 fw-bolder col-8"><i class="fa fa-calculator"></i> Batch Calculation</h1>
+                          echo ' <h1 class="fs-4 fw-bolder col-8"><i class="fa fa-calculator"></i> Serial Dilution Calculations</h1>
                                  <a href="index.php?route=calculations" class=" col-3 btn btn-outline-secondary border-white text-white">Start</a>
                                  <p class="p-3">
-                                 Average bacteria calculations for batches.
+                                   Serial dilution calculations for any calculations need.
                                  </p>';
                         }
                     ?>
@@ -114,15 +114,15 @@
         
         
         <div class="session col-4">
-            <div class="container shadow bg-white rounded p-3 px-3 py-5 mt-5 border">
-                <div class="px-3 py-3 row align-items-center">
+            <div class="container shadow bg-white rounded p-3 px-3 py-5 mt-5 border" style="height: 300px;">
+                <div class="px-3 py-3 row align-items-center mb-3">
                 <h1 class="fs-4 fw-bolder col-8 bg-secondary rounded-4 p-2 text-white"><i class="fa fa-database"></i> Open Data</h1>
                 
                  <p class="p-3">
                     Shows the saved data on calculations, categorization of data and searches. 
                  </p>
 
-                 <a href="index.php?route=data" class=" col-3 btn btn-outline-secondary">Open</a>
+                 <a href="index.php?route=data" class=" col-3 btn btn-outline-secondary mb-3">Open</a>
 
                 </div>
                 
@@ -132,15 +132,15 @@
           if(isset($_SESSION['id'])){
             ?>
             <div class="session col-4">
-            <div class="container shadow bg-white rounded p-3 px-3 py-5 mt-5 border">
-                <div class="px-3 py-3 row align-items-center">
-                <h1 class="fs-4 fw-bolder col-8 bg-secondary rounded-4 p-2 text-white"><i class="fa fa-database"></i> Seasonal data</h1>
+            <div class="container shadow bg-white rounded p-3 px-3 py-5 mt-5 border" style="height:300px;">
+                <div class="px-3 py-3 row align-items-center mb-3" >
+                <h1 class="fs-4 fw-bolder col-8 bg-secondary rounded-4 p-2 text-white"><i class="fa fa-check-circle"></i> Quality Assurance</h1>
                 
                  <p class="p-3">
-                 Categorized of data and searches based on production season. 
+                     Shows the factory product assurance notifications. All calculations for batches to be calcuated for product assurance.  
                  </p>
 
-                 <a href="index.php?route=data" class=" col-3 btn btn-outline-secondary">Open</a>
+                  <a href="index.php?route=productioncalculations" class=" col-3 btn btn-outline-secondary mb-3">Open</a>
 
                 </div>
                 
@@ -163,7 +163,7 @@
                  
                      <p class="p-3">
                        Create session to have operational privileges on the system.
-                   </p>
+                     </p>
                    <a href="index.php?route=newsession" class=" col-5 btn btn-outline-secondary">Create Account</a>  
                     
                   

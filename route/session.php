@@ -5,8 +5,9 @@
       <div class="row justify-content-center ps-5 mt-5">
 
         
-        <div class="col-6 row mx-5 px-3 py-4 bg-white rounded shadow">
-        <div class="fs-3 fw-bold text-start col-5 p-5 px-3 py-2"><i class="text-secondary fs-1 fa fa-user"></i> <span class="bg-secondary p-2 py-1 rounded-4 text-white">
+        <div class="col-sm-12 col-md-12 col-lg-6 row mx-5 px-3 py-4 bg-white rounded shadow">
+        <div class="fs-3 fw-bold text-start col-auto p-5 px-3 py-2"><h1 class="bg-secondary p-2 py-1 rounded-4 text-white">
+        <i class="fs-1 fa fa-user"></i> 
           <?php 
              if(isset($_GET['type']))
              {
@@ -20,15 +21,15 @@
                  echo 'Load session';
              }
           ?>
-        </span>
+        </h1>
         </div>
         <form class="d-flex flex-column justify-contents-center p-3 px-4 py-5 " action="vendor_files/includes/opensession.php" method="POST">
            
-	    	<input id="username" class="form-control mb-3 border-0 border-2 border-bottom" type="text" name="username" placeholder="Username" required>
+	    	<input id="username" class="form-control mb-3" type="text" name="username" placeholder="Username" required>
 	      
 	      
            
-	    	<input id="password" class="form-control mb-3 border-0 border-2 border-bottom" type="password" name="password" placeholder="Password" required>
+	    	<input id="password" class="form-control mb-3" type="password" name="password" placeholder="Password" required>
 	   
          
 	    	

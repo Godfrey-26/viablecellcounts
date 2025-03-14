@@ -5,7 +5,7 @@ session_start();
 require 'vendor_files/win_part/header.php';
 
 
-$top = '<div class="top-panel row p-0 bg-white" id="toppanel">
+$top = '<div class="top-panel row p-0 bg-white" id="toppanel" >
 <div class="name fs-4 fw-bold text-secondary p-2 px-3 col-12 ">VCC</div>
 </div>';
 

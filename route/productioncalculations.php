@@ -1,7 +1,10 @@
-
-<div class="container">
+<?php
+  if(isset($_SESSION['id'])){
+?>
+<div class="container mt-5 window-section">
+  <div class="">
   <div class="p-3">
-    <h2 class="text-secondary"><i class="fa fa-list"></i> Product assurance call list</h2>
+    <h2 class="text-secondary p-3 fs-4"><i class="fa fa-list"></i> Product assurance call list</h2>
     <!--  -->
     <div class="p-3">
       <div class="input-section">
@@ -13,7 +16,7 @@
       </div>
     </div>
     <!-- List contents -->
-    <div class="p-3" id="assuranceNodeList"></div>
+    <div class="p-3 text-center" id="assuranceNodeList"></div>
     <!-- Pagination -->
     <div class="pages"></div>
     <!-- call to action -->
@@ -24,6 +27,11 @@
           </div>
      </div>
   </div>
+  </div>
+  
 </div>
 
 <script src="handlers/main/modules/main.js"></script>
+<?php
+  }
+?>

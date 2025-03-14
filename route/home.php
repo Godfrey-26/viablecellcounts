@@ -5,16 +5,15 @@
     }
 </style>
 <script src="handlers/events/listingpdfs.js"></script>
-<div class="container">
+<div class="container mt-5 window-section">
 
-    <div class="row">
-       
-        <div class="session col-5">
-            <div class="container shadow bg-white rounded p-3 px-3 py-5 mt-5 border">
-                <div class="px-3 py-3 row align-items-center">
+    <div class="row p-3 py-5 mt-5">
+        
+        <div class="card p-3 ms-1 me-1 mb-3 col-sm-12 col-lg-4 shadow">
+                <div class="card-header bg-white border-0  mb-2">
                     
-                <h1 class="fs-4 fw-bolder col-8 text-secondary"><i class="fa fa-user"></i>
-                 <?php
+                <h1 class="fs-5 sm-fs fw-bolder text-secondary"><i class="fa fa-user"></i>
+                <?php
                   if(isset($_SESSION['admin_id']))
                    {
                     echo $_SESSION['admin'];
@@ -28,39 +27,10 @@
                    {
                     echo 'Session';
                    }
-
-                  
                   ?>
                 </h1>
-                <div class="col-4 px-3">
-                    <?php
-                   
-                     if(isset($_SESSION['id']))
-                     {
-                    ?>
-                    
-                    <a href="vendor_files/includes/closesession.php" class="btn btn-outline-secondary col-12 mx-1">Quit Session</a>
-               
-             
-                    <?php
-                     }else{
-                        if(isset($_SESSION['admin_id']))
-                        {
-                    ?>
-                        <a href="index.php?route=users" class="btn btn-outline-secondary col-12 mx-1">Manage Users</a>
-                   <?php
-                        }
-                        else
-                        {
-                      ?>
-                        
-                    <a href="index.php?route=session" class="btn btn-outline-secondary col-12 mx-1">Start</a>
-                    
-                      <?php      
-                        }
-                    }
-                    ?>
-                </div>
+                  </div>
+                  <div>
                  <p class="p-3">
                  <?php
                  
@@ -70,82 +40,111 @@
                  }
                  else{
                     echo 'Load session to have full access to features.';
-                 }
-               
-               
-                 
+                 }  
                  ?>
+                 <?php
+                   
+                   if(isset($_SESSION['id']))
+                   {
+                  ?>
+                  
+                  <a href="vendor_files/includes/closesession.php" class="btn btn-outline-secondary mt-2 mx-1">Quit</a>
+             
+           
+                  <?php
+                   }else{
+                      if(isset($_SESSION['admin_id']))
+                      {
+                  ?>
+                      <a href="index.php?route=users" class="btn btn-outline-secondary mt-2 mx-1">Manage Users</a>
+                 <?php
+                      }
+                      else
+                      {
+                    ?>
+                      
+                  <a href="index.php?route=session" class="btn btn-outline-secondary mt-2 mx-1">Start</a>
+                  
+                    <?php      
+                      }
+                  }
+                  ?>
                 </p>
-
-                 
-                </div>
             </div>
         </div>
        
-        <div class="session col-7">
-            <div class="container shadow bg-secondary text-white rounded p-3 px-3 py-5 mt-5 border">
-                <div class="px-3 py-3 row align-items-center">
+        <div class="card bg-secondary p-3 ms-1 me-1 mb-3 col-sm-12 col-lg-6 shadow">
+            
+              
                     <?php
                        if(isset($_SESSION['admin_id']))
                        {
 
-                              echo ' <h1 class="fs-4 fw-bolder col-8">Seasonal data</h1>
-                              <a href="index.php?route=gouping" class=" col-3 btn btn-outline-secondary border-white text-white"> Open</a>
-                              <p class="p-3">
+                              echo '<div class="card-header text-white bg-transparent border-0"><h1 class="fs-5 sm-fs fw-bolder">Seasonal data</h1></div>
+                              <div class="card-body">
+                              <div class="text-end">
+                              <a href="index.php?route=gouping" class="col-3 btn btn-outline-secondary border-white text-white"> Open</a>
+                              </div>
+                              <p class="p-3 text-white">
                               Data on the seasonal production.
-                              </p>';
+                              </p>
+                              </div>
+                              ';
 
                        }
                         else
                         {
-                          echo ' <h1 class="fs-4 fw-bolder col-8"><i class="fa fa-calculator"></i> Serial Dilution Calculations</h1>
+                          echo ' <div class="card-header text-white bg-transparent border-0"><h1 class="fs-5 sm-fs fw-bolder "><i class="fa fa-calculator"></i> Serial Dilution Calculations</h1></div>
+                                 <div class="text-end">
                                  <a href="index.php?route=calculations" class=" col-3 btn btn-outline-secondary border-white text-white">Start</a>
-                                 <p class="p-3">
+                                 </div>
+                                 <p class="p-3 text-white">
                                    Serial dilution calculations for any calculations need.
                                  </p>';
                         }
                     ?>
                
                 
-                </div>
                 
-            </div>
+                
         </div>
         
         
-        <div class="session col-4">
-            <div class="container shadow bg-white rounded p-3 px-3 py-5 mt-5 border" style="height: 300px;">
-                <div class="px-3 py-3 row align-items-center mb-3">
-                <h1 class="fs-4 fw-bolder col-8 bg-secondary rounded-4 p-2 text-white"><i class="fa fa-database"></i> Open Data</h1>
-                
-                 <p class="p-3">
-                    Shows the saved data on calculations, categorization of data and searches. 
+        <div class="card p-3 ms-1 me-1 mb-3 mt-2 col-sm-12 col-lg-3 shadow">
+            
+                <div class="card-header bg-secondary rounded-4">
+                <h1 class="fs-5 p-2 sm-fs fw-bolder text-white"><i class="fa fa-database"></i> Open Data</h1>
+                </div>
+                 <div class="card-body">  
+                 <p class="">
+                    Open saved calculations 
                  </p>
 
-                 <a href="index.php?route=data" class=" col-3 btn btn-outline-secondary mb-3">Open</a>
+                 <a href="index.php?route=data" class=" col-8 btn btn-outline-secondary mb-3">Open</a>
+                 </div>
 
-                </div>
-                
-            </div>
         </div>
         <?php
           if(isset($_SESSION['id'])){
             ?>
-            <div class="session col-4">
-            <div class="container shadow bg-white rounded p-3 px-3 py-5 mt-5 border" style="height:300px;">
-                <div class="px-3 py-3 row align-items-center mb-3" >
-                <h1 class="fs-4 fw-bolder col-8 bg-secondary rounded-4 p-2 text-white"><i class="fa fa-check-circle"></i> Quality Assurance</h1>
-                
-                 <p class="p-3">
-                     Shows the factory product assurance notifications. All calculations for batches to be calcuated for product assurance.  
-                 </p>
-
-                  <a href="index.php?route=productioncalculations" class=" col-3 btn btn-outline-secondary mb-3">Open</a>
-
+            <div class="card p-3 ms-1 me-1 mb-3 mt-2 col-sm-12 col-lg-3 shadow">
+            
+                <div class="card-header border-0 bg-white">
+                <h1 class="fs-5 sm-fs fw-bolder"><i class="fa fa-check-circle"></i> Quality Assurance</h1>
                 </div>
+                 <div class="card-body">
+                 <p class="">
+                     All product assurance calculations.  
+                 </p>
+                 <div class="mb-3">
+                 <a href="index.php?route=productioncalculations" class="col-8 btn btn-outline-secondary">Open</a>
+                 <span class="fs-6 text-white p-3 text-end" id="n_counts"></span> 
+                 </div>
+
+                 </div>
                 
-            </div>
         </div>
+        <script src="handlers/main/modules/main.js"></script>
             <?php
           }
          ?>
@@ -154,22 +153,20 @@
            if(!isset($_SESSION['id']))
            {       
         ?>
-         <div class="session col-4" >
-            <div class="container shadow bg-white rounded p-3 px-3 py-5 mt-5 border">
-                <div class="px-3 py-3 row align-items-center">
-                <h1 class="fs-4 fw-bolder col-8 bg-secondary rounded-4 p-2 text-white"><i class="fa fa-user-plus"></i> Create Session</h1>
+         <div class="card p-3 ms-1 me-1 mb-3 mt-2 col-sm-12 col-lg-3 shadow" >
+               <div class="card-header border-0 bg-secondary rounded-4">
+                <h1 class="fs-5 sm-fs fw-bolder p-2 text-white"><i class="fa fa-user-plus"></i> Create Session</h1>
+               </div> 
                 
-                
-                 
-                     <p class="p-3">
+                <div class="card-body">
+                   <p class="">
                        Create session to have operational privileges on the system.
                      </p>
-                   <a href="index.php?route=newsession" class=" col-5 btn btn-outline-secondary">Create Account</a>  
-                    
-                  
+                   <a href="index.php?route=newsession" class=" col-8 btn btn-outline-secondary">Create Account</a> 
                 </div>
-                
-            </div>
+                 
+                      
+                  
         </div>
         <?php
            }
@@ -179,32 +176,33 @@
 
      
          ?>
-        <div class="session col-4" >
-            <div class="container shadow bg-white rounded p-3 px-3 py-5 mt-5 border">
-                <div class="px-3 py-3 row align-items-center">
-                <h1 class="fs-4 fw-bolder col-8 bg-secondary rounded-4 p-2 text-white"><i class="fa fa-user"></i> Administrator</h1>
-                
-                
-                 <?php
+        <div class="card p-3 ms-1 me-1 mb-3 mt-2 col-sm-12 col-lg-3 shadow" >
+              <div class="card-header border-0 bg-secondary rounded-4">
+                <h1 class="fs-5 sm-fs fw-bolder bg-secondary rounded-4 p-2 text-white"><i class="fa fa-user"></i> Administrator</h1>
+              </div>  
+                <div class="card-body">
+
+                <?php
                    if(isset($_SESSION['admin_id'])){
                     ?>
                      <p class="p-3">
                         Click to log out of the administrative account back to the home window.
                    </p>
-                 <a href="vendor/includes/closesession.php" class=" col-3 btn btn-outline-secondary">Log out</a>  
+                 <a href="vendor/includes/closesession.php" class=" col-8 btn btn-outline-secondary">Log out</a>  
                     <?php
                    }else{
                   ?>
                   <p class="p-3">
                   Log in to set administrative privileges and control over the whole data of the system.
                    </p>
-                 <a href="index.php?route=session&type=admin" class=" col-3 btn btn-outline-secondary">Log in</a>
+                 <a href="index.php?route=session&type=admin" class=" col-8 btn btn-outline-secondary">Log in</a>
                  <?php
                    }
                   ?>
+             
+
                 </div>
-                
-            </div>
+                    
         </div>
         <?php
           }

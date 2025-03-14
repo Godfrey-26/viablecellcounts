@@ -266,6 +266,9 @@ body .center-panel
 	
 }
 
+/*window-section*/
+
+
 /*view calculations css
 */
 
@@ -277,4 +280,46 @@ body .center-panel
 /*notification list*/
 .notification-listing-thumbs li{
 	text-align: left;
+}
+/*media screen*/
+@media screen and (max-width:799px)
+{
+	body .window-section{
+		overflow: hidden;
+		position: fixed;
+		height: 100vh;
+		overflow-y: scroll;
+		top: 0;
+		z-index: -10;
+		margin: 6% 4%;
+	}
+	body .sm-fs{
+		font-size: 10px;
+	}
+}
+
+/*medium screens*/
+
+@media screen and (min-width: 800px)
+{
+	body .window-section{
+		overflow: hidden;
+		position: fixed;
+		height: 100vh;
+		overflow-y: scroll;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		margin: 0;
+		z-index: -10;
+	}
+}
+
+/*large screen*/
+@media screen and (min-width: 1200px)
+{
+	body .window-section{
+       overflow: hidden;
+	   overflow-y: none;
+	}
 }

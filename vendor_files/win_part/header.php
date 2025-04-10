@@ -3,7 +3,13 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	
+	<?php
+	if(isset($_SESSION['admin_id']) || isset($_SESSION['id'])){
+	?>
+	<meta name="key" content="<?php echo $_ENV['APP_KEY']?>">
+	<?php
+	}
+	?>
 	
 	<title>Viable Cell Counts</title>
 

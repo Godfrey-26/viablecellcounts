@@ -29,13 +29,7 @@ else if(isset($_POST['admin'])){
              header('Location: ../../index.php?route=session&error=authfailed');
              exit();
           } 
-
-  
-       
-
-      
-      
-
+          
        if(password_verify($password, $checkuser['user']['pass']) === true)
        {
           session_start();

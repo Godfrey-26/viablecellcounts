@@ -1,8 +1,12 @@
 <?php
 
-require 'vendor/autoload.php';
+use Dotenv\Dotenv;
+
+require __DIR__.'/vendor/autoload.php';
 session_start();
-require 'vendor_files/win_part/header.php';
+$dotEnv = Dotenv::createImmutable(__DIR__);
+$dotEnv->load();
+require __DIR__.'/vendor_files/win_part/header.php';
 
 
 $top = '<div class="top-panel row p-0 bg-white" id="toppanel" >

@@ -7,7 +7,7 @@ export class EndPoint
 
 
 
-    async get(endpoint, params = {})
+    async get(endpoint, params = {}, token)
     {
         const url = new URL(endpoint, this.baseUrl);
         
@@ -15,7 +15,14 @@ export class EndPoint
             (key)=>
             url.searchParams.append(key, params[key]));
             
-            const response = await fetch(url);
+            const response = await fetch(url, 
+                {
+                 method : 'GET',
+                 headers: {
+                   'Authorization':'Key '+ token,
+                   'Content-Type':'application/json,charset=UTF-8'
+                  }
+            });
             
             return await response.json();
     }
@@ -26,11 +33,14 @@ export class EndPoint
      * @param {*} data 
      * @returns promises
      */
-    async post(endpoint, data={})
+    async post(endpoint, data={}, token)
     {
         const response = await fetch( this.baseUrl + endpoint, {
            method: 'POST',
-           headers: {'Content-Type':'application/json,charset=UTF-8'},
+           headers: {
+             'Authorization':'Bearer '+ token,
+            'Content-Type':'application/json,charset=UTF-8'
+           },
            body: JSON.stringify(data)
         });
 
@@ -41,11 +51,14 @@ export class EndPoint
      * @param {*} data 
      * @returns 
      */
-    async postData(data={})
+    async postData(data={}, token)
     {
         const response = await fetch(this.baseUrl, {
             method: 'POST',
-            headers: {'Content-Type':'application/json,charset=UTF-8'},
+            headers: {
+                'Authorization':'Bearer '+ token,
+               'Content-Type':'application/json,charset=UTF-8'
+              },
             body: JSON.stringify(data)
          });
  
@@ -57,11 +70,14 @@ export class EndPoint
  * @param {*} data 
  * @returns 
  */
-    async put(endpoint, data={})
+    async put(endpoint, data={}, token)
     {
         const response = await fetch(`${this.baseUrl}${endpoint}`, {
             method: 'PUT',
-            headers: {'Content-Type':'application/json,charset=UTF-8'},
+            headers: {
+                'Authorization':'Bearer '+ token,
+               'Content-Type':'application/json,charset=UTF-8'
+              },
             body: JSON.stringify(data)
          });
  
@@ -73,11 +89,14 @@ export class EndPoint
  * @param {*} data 
  * @returns 
  */
-    async patch(endpoint, data={})
+    async patch(endpoint, data={}, token)
     {
         const response = await fetch(`${this.baseUrl}${endpoint}`, {
             method: 'PATCH',
-            headers: {'Content-Type':'application/json,charset=UTF-8'},
+            headers: {
+                'Authorization':'Bearer '+ token,
+               'Content-Type':'application/json,charset=UTF-8'
+              },
             body: JSON.stringify(data)
          });
  
@@ -89,11 +108,14 @@ export class EndPoint
  * @param {*} data 
  * @returns 
  */
-    async deleteRecords(endpoint, data={})
+    async deleteRecords(endpoint, data={}, token)
     {
         const response = await fetch(`${this.baseUrl}${endpoint}`, {
             method: 'DELETE',
-            headers: {'Content-Type':'application/json,charset=UTF-8'},
+            headers: {
+                'Authorization':'Bearer '+ token,
+               'Content-Type':'application/json,charset=UTF-8'
+              },
             body: JSON.stringify(data)
          });
          
@@ -104,16 +126,20 @@ export class EndPoint
    * @param {*} endpoint 
    * @returns 
    */
-    async deleteRecord(endpoint)
+    async deleteRecord(endpoint, token)
     {
         const response = await fetch(`${this.baseUrl}${endpoint}`, {
             method: 'DELETE',
+            headers: {
+                'Authorization':'Bearer '+ token,
+               'Content-Type':'application/json,charset=UTF-8'
+              },
          });
  
          return await response.json();  
     }
 
-    async putRecord(endpoint, params = {})
+    async putRecord(endpoint, params = {}, token)
     {
         const url = new URL(endpoint, this.baseUrl);
         
@@ -121,12 +147,18 @@ export class EndPoint
             (key)=>
             url.searchParams.append(key, params[key]));
          
-            const response = await fetch(url,{method: 'PUT'});
+            const response = await fetch(url,{
+                method: 'PUT',
+                headers: {
+                    'Authorization':'Bearer '+ token,
+                   'Content-Type':'application/json,charset=UTF-8'
+                  },
+            });
             
             return await response.json();
     }
 
-    async instantPost(endpoint, params={})
+    async instantPost(endpoint, params={}, token)
     {
         const url = new URL(endpoint, this.baseUrl);
         Object.keys(params).forEach(
@@ -134,7 +166,11 @@ export class EndPoint
             url.searchParams.append(key, params[key]));
             
          
-            const response = await fetch(url,{method: 'POST'});
+            const response = await fetch(url,{
+                method: 'POST', headers: {
+                'Authorization':'Bearer '+ token,
+               'Content-Type':'application/json,charset=UTF-8'
+              },});
             
             return await response.json();
     }

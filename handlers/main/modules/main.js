@@ -7,6 +7,7 @@ async function getList()
     notificationCount = 0;
    //fetch the api
    const {list} = await import('./loaders.js'); 
+   console.log(list);
    //extract the data from api
    list.forEach((element, i )=> {
     listChild += `<li class="list-group-item mb-1 text-start notification-listing-thumbs rounded">
@@ -27,7 +28,7 @@ async function getList()
  });
  if(assuranceListingNode)assuranceListingNode.innerHTML = `<ul class="list-group p-0">${listChild}</ul>`; 
  //show number of notifications here
- if(count)count.innerHTML = `<span class="bg-primary p-2 rounded-3"><i class="fs-5 fa fa-bell"></i><span class="fs-6 ps-1 n-counts text-white">${notificationCount}</span></span>`;
+ if(count && notificationCount > 0)count.innerHTML = `<span class="bg-primary p-2 rounded-3"><i class="fs-5 fa fa-bell"></i><span class="fs-6 ps-1 n-counts text-white">${notificationCount}</span></span>`;
 
 }
 

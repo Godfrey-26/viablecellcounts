@@ -6,5 +6,5 @@ session_unset();
 
 session_destroy();
 
-header('Location: ../../index.php?route=home');
+header('Location: index.php?route=home');
 exit();

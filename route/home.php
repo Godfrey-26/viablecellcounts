@@ -4,8 +4,109 @@
         width: 80px;
     }
 </style>
-<script src="handlers/events/listingpdfs.js"></script>
-<div class="container mt-5 window-section">
+<div class="container p-3">
+  <!-- home -->
+   <div>
+
+   <div class="p-3">
+   <div class="row align-items-center justify-content-start p-3 my-3">
+    <!-- card 1 -->
+        <div class="card mb-3 p-3 col-md-5 m-2" style="height: 230px">
+            <div class="card-header bg-transparent border-0">
+               <p class="fs-6 fw-bold">
+               <i class="fs-5 fa fa-user-circle"></i>
+               <?php
+                  if(isset($_SESSION['admin_id']))
+                   {
+                    echo $_SESSION['admin'];
+                   }
+                   else
+                   if(isset($_SESSION['id']))
+                   {
+                    echo $_SESSION['name'];
+                   }
+                   else
+                   {
+                    echo 'Session';
+                   }
+                  ?>
+               </p>
+            </div>
+            <div class="card-body">
+              <p class="lead fs-6">
+                Load session for user profile.
+              </p>
+            </div>
+            <div class="card-footer bg-transparent border-0 text-end">
+                <?php echo isset($_SESSION['id']) || isset($_SESSION['admin_id']) ? '<a href="closesession.php" class="col-12 col-lg-6 btn btn-outline-secondary mt-2 mx-1">Quit</a>' : '<a href="index.php?route=session" class="col-12 col-lg-6 btn btn-outline-secondary mt-2 mx-1">Start</a>' ?>
+            </div>
+        </div>
+    <!-- card 2 -->
+        <div class="card mb-3 p-3 bg-success border-0 col-md-5 m-2" style="height: 230px">
+            <div class="card-header bg-transparent border-0">
+               <p class="fs-6 fw-bold text-white">
+               <i class="fa fa-calculator"></i> Quick Calculations
+               </p>
+            </div>
+            <div class="card-body text-white">
+              <p class="lead fs-6">
+                Serial dilutions calculations.
+              </p>
+            </div>
+            <div class="card-footer bg-transparent border-0 text-end">
+            
+            <a href="index.php?route=calculations" class="col-12 col-lg-6 btn btn-outline-warning border-warning">Start</a>
+            
+          </div>
+        </div>
+    <!-- card 3 -->
+        <div class="card mb-3 p-3 bg-warning border-0 col-md-5 m-2" style="height: 230px">
+            <div class="card-header bg-transparent border-0">
+               <p class="fs-6 fw-bold text-white">
+               <i class="fa fa-database"></i> Calculations Results
+               </p>
+            </div>
+            <div class="card-body text-white">
+              <p class="lead fs-6">
+                Open saved calculations.
+              </p>
+            </div>
+            <div class="card-footer bg-transparent border-0 text-end">
+            <a href="index.php?route=data" class=" col-8 btn btn-outline-success mb-3">Open</a>
+            </div>
+        </div>
+    <!-- card 4 -->
+     <?php
+      if(isset($_SESSION['id'])){
+     ?>
+        <div class="card mb-3 p-3 border col-md-5 m-2" style="height: 230px">
+            <div class="card-header bg-transparent border-0">
+               <p class="fs-6 fw-bold text-success">
+                  <i class="fa fa-check-circle"></i> Quality Assurance <span class="fs-6 text-white p-3 text-end" id="n_counts"></span>
+               </p>
+            </div>
+            <div class="card-body text-success">
+              <p class="lead fs-6">
+                 All product assurance calculations.
+              </p>
+            </div>
+            <div class="card-footer bg-transparent border-0 text-end">
+                <a href="index.php?route=productioncalculations" class="col-12 col-lg-6 btn btn-outline-success">Open</a>
+            </div>
+        </div>
+      <?php
+         }
+      ?> 
+  
+   </div>
+
+   </div>
+   </div>
+
+   <!-- end -->
+</div>
+<!-- <script src="handlers/events/listingpdfs.js"></script> -->
+<!-- <div class="container mt-5 window-section border">
 
     <div class="row p-3 py-5 mt-5">
         
@@ -209,4 +310,4 @@
         ?>
     </div>
 
-</div>
+</div> -->

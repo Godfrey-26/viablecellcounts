@@ -19,7 +19,8 @@
 	 </style>
 	<!-- Custom css -->
      <style>
-		@import url('assets/custom-css/style.css');
+		/* @import url('assets/custom-css/style.css'); */
+		 
 	 </style>
 	<!-- Bootstrap js -->
 	<script type="text/javascript" src="assets/bootstrap-js/bootstrap.js"></script>
@@ -35,5 +36,5 @@
 	@import url('assets/fontawesome-free-6.2.1-web/css/fontawesome.min.css');
 	</style>
 </head>
-<body class="bg-light">
+<body>
 

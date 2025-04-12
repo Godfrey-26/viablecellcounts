@@ -2,10 +2,15 @@
 <script type="module" src="handlers/events/calculations.js"></script>
 <script src="handlers/events/diags.js"></script>
 <script src="handlers/control-mod/diagControl.js"></script>
-<div class="row center-panel ">
+
+<div class="container">
+
+ <div class="">
+    <div class="row align-items-center justify-content-center">
+    <div class="row center-panel ">
     <div class="col-4 bg-white mt-1">
         <div class="p-5 px-3">
-        <div class="fs-3 fw-bold text-start">Batch Calculations</div>
+        <div class="fs-5 fw-bold text-start">Batch Calculations</div>
            <form class="row align-items-center justify-content-center" id="capture">
                 <div class="input1 col-12 d-flex flex-column my-3">
                 <input class="mt-2 form-control" type="text" name="" id="batch" placeholder="batch">
@@ -33,7 +38,7 @@
         </div>
     </div>
     <div class="col-8">
-            <div class="fs-3 fw-bold text-start">Preview</div>
+            <div class="fs-5 fw-bold text-start">Preview</div>
             <div class="output border">
                
                 <div class="container-fluid h100 " name="" id="view" >
@@ -80,4 +85,8 @@
 
 </div>
 </div>
+</div>
+    </div>
+ </div>
+
 </div>

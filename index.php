@@ -14,85 +14,69 @@ $top = '<div class="top-panel row p-0 bg-white" id="toppanel" >
 </div>';
 
 
-
+?>
+<!-- Top section bar -->
+<div class="app-name-bar border p-3">
+  <h1 class="display-1 fw-bold fs-4 text-success">VCC</h1>
+</div>  
+<?php
   /**
    * opens the set window on route
    */
+  if($_GET['route'] == 'session' || $_GET['route'] == 'newsession'){
+  }else{
 ?>  
+  
+  <!-- navigation panel -->
+<div class="position-fixed top" id="sidepanel" style="z-index: 20;">
+     <ul class="list-group border-0 rounded-0 shadow">
+      <!-- #Home -->
+      <li class="list-group-item border-0 border-bottom text-center <?php echo $_GET['route'] == 'home' ? 'active' : '';?>"><a href="index.php?route=home" class="text-secondary"><i class="fa fa-home"></i></a></li>
+      <?php
+       if(isset($_SESSION['id'])){
+      ?>
+      
+      <!-- #Calculator -->
+      <li class="list-group-item border-0 border-bottom text-center <?php echo $_GET['route'] == 'calculations' ? 'active' : '';?>"><a href="index.php?route=calculations" class="text-secondary"><i class="fa fa-calculator"></i></a></li>
+      <!-- #Database -->
+      <li class="list-group-item border-0 border-bottom text-center <?php echo $_GET['route'] == 'data' ? 'active' : '';?>"><a href="index.php?route=data" class="text-secondary"><i class="fa fa-database"></i></a></li>
+      <!-- #Files and pdfs -->
+      <li class="list-group-item border-0 border-bottom text-center <?php echo $_GET['route'] == 'pdffiles' ? 'active' : '';?>"><a href="index.php?route=pdffiles" class="text-secondary"><i class="fa fa-file"></i></a></li>
+      <!-- #Create account -->
+      <li class="list-group-item border-0 border-bottom text-center <?php echo $_GET['route'] == 'newsession' ? 'active' : '';?>"><a href="index.php?route=newsession" class="text-secondary"><i class="fa fa-user-plus"></i></a></li>
+      <li class="list-group-item border-0 border-bottom text-center <?php echo $_GET['route'] == 'newsession' ? 'active' : '';?>"><a href="index.php?route=session&type=admin" class="text-secondary"><i class="fa fa-crown"></i></a></li>
+
+      <?php
+      }else{
+        ?>
+        <!-- #Home -->
+      <li class="list-group-item border-0 border-bottom text-center <?php echo $_GET['route'] == 'users' ? 'active' : '';?>"><a href="index.php?route=users" class="text-secondary"><i class="fa fa-users"></i></a></li>
+        <?php
+      }
+      ?>
+      <!-- #Sign in and sign out-->
+        <?php
+        if(isset($_SESSION['id']) || isset($_SESSION['id'])){ 
+        ?>
+        <li class="list-group-item border-0 border-bottom text-center"><a href="closeSession.php" class="text-secondary"><i class="fa fa-sign-out"></i></a></li> 
+        <?php
+        }else{
+          ?>
+        <li class="list-group-item border-0 border-bottom text-center <?php echo $_GET['route'] == 'session' ? 'active' : '';?>"><a href="index.php?route=session" class="text-secondary"><i class="fa fa-sign-in"></i></a></li>
+        <?php 
+        }
+        ?>
+      <!-- #App about -->
+      <li class="list-group-item border-0 border-bottom text-center <?php echo $_GET['route'] == 'about' ? 'active' : '';?>"><a href="index.php?route=about" class="text-secondary"><i class="fa fa-info-circle"></i></a></li>
+     </ul>
+   
+</div>
+<?php
+  }
+  ?>
 <div class="container-fluid">
 
  <?php 
- echo $top;
-
- echo '<div class="col-auto" id="sidepanel">';
- 
-       echo '<div class="side-bar border">';
-           echo '<div class="ico_group mt-5" id="navigate">';
-           ?>
-              <a href="index.php?route=home" class="side-nav
-               <?php
-               if(isset($_GET['route']))
-               {
-                 echo $_GET['route'] === 'home'?'active':'';
-               }
-               else
-               {
-                echo 'active';
-               }
-                ?>"
-              >
-              <i class="fa fa-home"></i></a>
-              <?php
-              if(!isset($_SESSION['admin_id'])){
-              ?>
-              <a href="index.php?route=calculations" class="side-nav <?php echo $_GET['route'] === 'calculations'? 'active':'';?> "><i class="fa fa-calculator"></i></a> 
-              <?php
-               }
-              ?>
-              <a href="index.php?route=data" class="side-nav <?php echo $_GET['route'] === 'data'? 'active':'';?>"><i class="fa fa-database"></i></a>
-              <a href="index.php?route=pdffiles" class="side-nav <?php echo $_GET['route'] === 'pdffiles'? 'active':'';?>"><i class="fa fa-file"></i></a>
-              <?php
-                if(isset($_SESSION['id']))
-                {
-                 ?>
-                 <a href="index.php?route=user" class="side-nav <?php echo $_GET['route'] === 'user'? 'active':'';?>"><i class="fa fa-user"></i></a>
-                 <?php
-                }else
-                if(isset($_SESSION['admin_id']) || !isset($_SESSION['id']))
-                {
-                  ?>
-                 <a href="index.php?route=newsession" class="side-nav <?php echo $_GET['route'] === 'newsession'? 'active':'';?>"><i class="fa fa-user-plus"></i></a>
-                   
-                  <?php
-
-                } 
-
-                if(isset($_SESSION['id']) || isset($_SESSION['admin_id'])){
-              ?>
-              <a href="vendor_files/includes/closesession.php" class="side-nav"><i class="fa fa-sign-out"></i></a> 
-              
-              <?php
-                }else{
-              ?>
-              <a href="index.php?route=session" class="side-nav <?php echo $_GET['route'] === 'session'? 'active':'';?>"><i class="fa fa-sign-in"></i></a>
-
-              <?php
-              }
-              ?>
-              <?php
-               if(isset($_SESSION['admin']))
-               {
-              ?>
-              <a href="index.php?route=users" class="side-nav <?php echo $_GET['route'] === 'users'? 'active':'';?>"><i class="fa fa-users"></i></a>
-              <a href="index.php?route=newsession" class="side-nav <?php echo $_GET['route'] === 'newsession'? 'active':'';?>"><i class="fa fa-user-plus"></i></a>
-               <?php
-               }
-                ?>
-              <a href="index.php?route=about" class="side-nav <?php echo $_GET['route'] === 'about'? 'active':'';?>"><i class="fa fa-info-circle"></i></a>     
-         <?php
-              echo '</div>';
-       echo '</div>';
- echo '</div>';
  
  if(isset($_GET['route'])){
  require 'route/'.$_GET['route'].'.php';

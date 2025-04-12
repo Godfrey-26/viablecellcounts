@@ -21,7 +21,7 @@ else
 <div class="container">
    <div class="ps-1 py-1 row" id = "pageheading" >
     
-            <span class="display-6 fw-bold col-7 bg-secondary text-white ms-3 "><i class="fa fa-database px-3"></i> Results</span>
+            <span class="display-6 fw-bold col-7 bg-success text-white ms-3 "><i class="fa fa-database px-3"></i> Results</span>
             <div class="col-4">
             <div class="input-group">
                <input type="text" class=" form-control p-2 ps-4 py-2 fs-4 border-0 border-bottom bg-transparent rounded-0" name="search" id="inputtext" aria-describedby="button-addon2" placeholder="Search batch number or strain">
@@ -54,19 +54,19 @@ else
                           $output .= '
                           <tr >
                           <td id="checks"><input type="checkbox" name="" id=""></td>
-                          <td>'.$value['batch'].'</td>
-                          <td>'.$value['flask'].'</td>
-                          <td>'.$value['strain'].'</td>
-                          <td>'.$value['viable_count'].'</td>
-                          <td>'.status($value['b_status']).'</td>
-                          <td id="btns"><a href="#" class="ms-1 fs-6 px-3 view text-secondary" batch ="'.$value['batch'].'" onclick="view(event)"><i class="px-1 fa fa-eye"></i>View </a><a href="#" class="ms-1 fs-6 px-3 text-warning" batch ="'.$value['batch'].'" onclick="delete_Item(event)"><i class="px-1 fa fa-trash"></i>Delete</a></td>
+                          <td class="text-center">'.$value['batch'].'</td>
+                          <td class="text-center">'.$value['flask'].'</td>
+                          <td class="text-center">'.$value['strain'].'</td>
+                          <td class="text-center">'.$value['viable_count'].'</td>
+                          <td class="text-center">'.status($value['b_status']).'</td>
+                          <td class="text-center" id="btns"><a href="#" class="ms-1 fs-6 px-3 view text-secondary" batch ="'.$value['batch'].'" onclick="view(event)"><i class="px-1 fa fa-eye"></i>View </a><a href="#" class="ms-1 fs-6 px-3 text-warning" batch ="'.$value['batch'].'" onclick="delete_Item(event)"><i class="px-1 fa fa-trash"></i>Delete</a></td>
                           </tr>
                           ';
                         
                       
                        }
                   }
-                  $showtable = ' <table class="table" id="tb">
+                  $showtable = ' <table class="table table-striped-columns" id="tb">
                   <thead class="thead-dark">
                   
                   '.addCols().'<th class="text-center fw-bold">Batch</th><th class="text-center fw-bold">Flask</th><th class="text-center fw-bold">Strain</th><th class="text-center fw-bold">Average viable cell counts</th><th class="text-center fw-bold">Decision</th>'.addCols().'
@@ -98,12 +98,12 @@ else
                           
                             $output .= '
                             <tr>
-                            <td>'.$value['batch'].'</td>
-                            <td>'.$value['flask'].'</td>
-                            <td>'.$value['strain'].'</td>
-                            <td>'.$value['viable_count'].'</td>
-                            <td>'.status($value['b_status']).'</td>
-                            <td id="btns"><a href="#" class="ms-1 fs-6 px-3 view text-secondary" batch ="'.$value['batch'].'" onclick="view(event)"><i class="px-1 fa fa-eye"></i>View</a>'.admin_delete_fxn($value['batch']).'</td>
+                            <td class="text-center">'.$value['batch'].'</td>
+                            <td class="text-center">'.$value['flask'].'</td>
+                            <td class="text-center">'.$value['strain'].'</td>
+                            <td class="text-center">'.$value['viable_count'].'</td>
+                            <td class="text-center">'.status($value['b_status']).'</td>
+                            <td class="text-center" id="btns"><a href="#" class="ms-1 fs-6 px-3 view text-secondary" batch ="'.$value['batch'].'" onclick="view(event)"><i class="px-1 fa fa-eye"></i>View</a>'.admin_delete_fxn($value['batch']).'</td>
                             </tr>
                             ';
                           
@@ -113,7 +113,7 @@ else
                     
                     
                     
-                    $showtable = ' <table class="table" id="tb">
+                    $showtable = ' <table class="table table-striped-columns" id="tb">
                     <thead class="thead-dark">
                     
                     '.addCols().'<th class="text-center fw-bold">Batch</th><th class="text-center fw-bold">Flask</th><th class="text-center fw-bold">Strain</th><th class="text-center fw-bold">Average viable cell counts</th><th class="text-center fw-bold">Decision</th>'.addCols().'
@@ -154,7 +154,7 @@ else
                 
                ?>
        <div class="table_layout col-12" id="table_display">
-       <div class="fw-medium fs-3 text-secondary px-3" id="print_title">Average Viable Cell Counts</div>
+       
                 <?php echo $showtable; ?>
             
        </div>

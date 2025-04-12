@@ -13,7 +13,7 @@ if(isset($_SESSION['admin_id']))
 <div class="container">
 <div class="ps-1 py-1 row" id = "pageheading" >
     
-    <span class="display-6 fw-bold col-8 bg-secondary text-white"><i class="fa fa-users px-3"></i> Users</span>
+    <span class="display-6 fw-bold col-8 bg-success text-white"><i class="fa fa-users px-3"></i> Users</span>
     <div class="col-4">
     <div class="input-group">
        <input type="text" class=" form-control p-2 ps-4 py-2 fs-4 border-0 border-bottom bg-transparent rounded-0" name="search" id="inputtext" aria-describedby="button-addon2" placeholder="Search by username or name">
@@ -34,7 +34,7 @@ if(isset($_SESSION['admin_id']))
                                <div class="mx-2 col-6 row">
                                <span class="col-12 d-flex align-items-center">
                                <i class=" fs-3 fa fa-user-circle text-secondary"></i>
-                               <span class="col-8 px-3 fs-2">'.$user[$i]['name'].'</span>
+                               <span class="col-8 px-3 fs-5">'.$user[$i]['name'].'</span>
                                </span>
                                
                                <span class="col-12 text-secondary">'.$user[$i]['username'].'</span>

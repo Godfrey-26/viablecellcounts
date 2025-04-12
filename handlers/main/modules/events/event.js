@@ -165,8 +165,8 @@ async function getCalculations(colonies)
     const {EndPoint} = await import("../../helpers/endpoint/EndPoint.js");
 
     const apiEndpoint = new EndPoint('https://api.sprl.local/factoryapi/'); 
- 
-    apiEndpoint.post('packs/production/assurance/calls/',resp)
+    const passKey =  document.querySelector('meta[name="key"]').content;
+    apiEndpoint.post('packs/production/assurance/calls/',resp, passKey)
     .then((res)=>{
     
        document.querySelector('.current #feedback').innerHTML = `<div class="alert alert-${res.response === 1? 'success':'danger'}">${res.message}</div>`;

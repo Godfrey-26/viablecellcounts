@@ -38,7 +38,7 @@ export class EndPoint
         const response = await fetch( this.baseUrl + endpoint, {
            method: 'POST',
            headers: {
-             'Authorization':'Bearer '+ token,
+             'Authorization':'Key '+ token,
             'Content-Type':'application/json,charset=UTF-8'
            },
            body: JSON.stringify(data)
